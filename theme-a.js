@@ -41,7 +41,7 @@ document.addEventListener("visibilitychange", function(){
 });
 
 window.print=function(){};
-var NP_IMG="https://placehold.co/1240x1754/png?text=Content+Print+Not+Allowed",NP_N=5;
+var NP_IMG="https://file.garden/ahlbHN556FSwV_O-/blog_asset/print_asset/cat.webp?text=Content+Print+Not+Allowed",NP_N=5;
 var pOff=function(){if(document.getElementById("np-print")||!document.body)return;var d=document.createElement("div");d.id="np-print";for(var i=0;i<NP_N;i++){var m=new Image();m.src=NP_IMG;m.alt="";d.appendChild(m)}document.body.appendChild(d)},pOn=function(){};
 pOff();document.addEventListener("DOMContentLoaded",pOff);
 window.addEventListener("beforeprint",pOff);
