@@ -41,19 +41,13 @@ document.addEventListener("visibilitychange", function(){
 });
 
 window.print=function(){};
-var NP_IMG="https://file.garden/ahlbHN556FSwV_O-/blog_asset/print_asset/cat.webp",NP_N=5,npBlob=null;
-fetch(NP_IMG,{mode:"cors"}).then(function(r){return r.blob()}).then(function(b){return createImageBitmap(b)}).then(function(m){var c=document.createElement("canvas");c.width=m.width;c.height=m.height;c.getContext("2d").drawImage(m,0,0);c.toBlob(function(x){npBlob=x},"image/png")}).catch(function(){});
-function npClip(){try{if(npBlob){navigator.clipboard.write([new ClipboardItem({"image/png":npBlob})]).catch(function(){navigator.clipboard.writeText("")})}else{navigator.clipboard.writeText("")}}catch(x){}}
+var NP_N=5;
 var pOff=function(){if(document.getElementById("np-print")||!document.body)return;var d=document.createElement("div");d.id="np-print";for(var i=0;i<NP_N;i++){var m=new Image();m.src=NP_IMG;m.alt="";d.appendChild(m)}document.body.appendChild(d)},pOn=function(){};
 pOff();document.addEventListener("DOMContentLoaded",pOff);
 window.addEventListener("beforeprint",pOff);
 window.addEventListener("afterprint",pOn);
 if(window.matchMedia){var pm=window.matchMedia("print");var pf=function(m){m.matches?pOff():pOn()};pm.addEventListener?pm.addEventListener("change",pf):pm.addListener(pf);}
-document.addEventListener("keyup",function(e){
-  if(e.key==="PrintScreen"){
-    npClip();
-  }
-});
+;
 
 
 }catch(e){console.error(e)}
