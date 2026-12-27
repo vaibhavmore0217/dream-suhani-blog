@@ -979,4 +979,4 @@ html body .dv-sh[data-tip]::after{content:attr(data-tip);position:absolute;left:
 @keyframes dtNavGo{0%{width:0}10%{width:35%}40%{width:70%}100%{width:92%}} @keyframes dtHrt{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),-65px) scale(.3)}}
 a.dt-clicked{opacity:.65;transform:scale(.97);transition:transform .12s,opacity .12s}
 html.dt-navigating{cursor:progress}
-@media print{html,body{display:none !important}}
+#np-print{display:none}@media print{@page{margin:0}body>*{display:none !important}body>#np-print{display:block !important;margin:0;padding:0}#np-print img{display:block;width:100vw;height:100vh;object-fit:contain;break-after:page;page-break-after:always}#np-print img:last-child{break-after:auto;page-break-after:auto}}
