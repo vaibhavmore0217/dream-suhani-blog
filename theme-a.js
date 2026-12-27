@@ -41,7 +41,9 @@ document.addEventListener("visibilitychange", function(){
 });
 
 window.print=function(){};
-var pOff=function(){document.documentElement.style.setProperty("display","none","important")},pOn=function(){document.documentElement.style.removeProperty("display")};
+var NP_IMG="https://placehold.co/1240x1754/png?text=Content+Print+Not+Allowed",NP_N=5;
+var pOff=function(){if(document.getElementById("np-print")||!document.body)return;var d=document.createElement("div");d.id="np-print";for(var i=0;i<NP_N;i++){var m=new Image();m.src=NP_IMG;m.alt="";d.appendChild(m)}document.body.appendChild(d)},pOn=function(){};
+pOff();document.addEventListener("DOMContentLoaded",pOff);
 window.addEventListener("beforeprint",pOff);
 window.addEventListener("afterprint",pOn);
 if(window.matchMedia){var pm=window.matchMedia("print");var pf=function(m){m.matches?pOff():pOn()};pm.addEventListener?pm.addEventListener("change",pf):pm.addListener(pf);}
