@@ -26,8 +26,9 @@ document.addEventListener("keydown", function(e){
 });
 setInterval(function(){
   if(
+    matchMedia("(pointer:fine)").matches && (
     window.outerHeight - window.innerHeight > 160 ||
-    window.outerWidth - window.innerWidth > 160
+    window.outerWidth - window.innerWidth > 160)
   ){
     document.body.style.filter="blur(15px)";
   }
