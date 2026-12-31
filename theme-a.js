@@ -31,8 +31,6 @@ setInterval(function(){
     window.outerWidth - window.innerWidth > 160)
   ){
     document.body.style.filter="blur(15px)";
-  }else if(!document.hidden){
-    document.body.style.filter="none";
   }
 },1000);
 document.addEventListener("visibilitychange", function(){
