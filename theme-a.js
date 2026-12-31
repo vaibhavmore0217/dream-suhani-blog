@@ -46,7 +46,7 @@ document.addEventListener("visibilitychange", function(){
 
 window.print=function(){};
 var NP_N=15;
-var pOff=function(){if(document.getElementById("np-print")||!document.body)return;var d=document.createElement("div");d.id="np-print";for(var i=0;i<NP_N;i++){var m=new Image();m.src=NP_IMG;m.alt="";d.appendChild(m)}document.body.appendChild(d)},pOn=function(){};
+var pOff=function(){if(document.getElementById("np-print")||!document.body)return;var d=document.createElement("div");d.id="np-print";for(var i=0;i<NP_N;i++){var g=document.createElement("div"),m=new Image(),t=document.createElement("span");m.src=NP_IMG;m.alt="";t.textContent="Don't copy data. Share this page link instead.";g.appendChild(m);g.appendChild(t);d.appendChild(g)}document.body.appendChild(d)},pOn=function(){};
 pOff();document.addEventListener("DOMContentLoaded",pOff);
 window.addEventListener("beforeprint",pOff);
 window.addEventListener("afterprint",pOn);
