@@ -24,15 +24,18 @@ document.addEventListener("keydown", function(e){
     e.preventDefault();
   }
 });
-setInterval(function(){
-  if(
-    matchMedia("(pointer:fine)").matches && (
-    window.outerHeight - window.innerHeight > 160 ||
-    window.outerWidth - window.innerWidth > 160)
-  ){
-    document.body.style.filter="blur(15px)";
-  }
-},1000);
+(function(){
+  if(!matchMedia("(pointer:fine)").matches) return;
+  function hit(){ document.body.style.filter="blur(15px)"; }
+  var el=new Image();
+  Object.defineProperty(el,"id",{get:function(){ hit(); }});
+  setInterval(function(){
+    console.log(el);
+    var t=performance.now();
+    Function("debugger")();
+    if(performance.now()-t>200) hit();
+  },1000);
+})();
 document.addEventListener("visibilitychange", function(){
   if(document.hidden){
     document.body.style.filter="blur(15px)";
